@@ -10,7 +10,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATA_DIR = os.getenv("DATA_DIR", os.path.join(BASE_DIR, "data"))
 PDF_DIR  = os.path.join(DATA_DIR, "docs")
 META_DIR = os.path.join(DATA_DIR, "meta")
-VDB_DIR  = os.getenv("VDB_DIR", os.path.join(BASE_DIR, "storage", "chroma"))
+VDB_DIR = os.path.join(DATA_DIR, "storage", "chroma")
 
 class Settings(BaseModel):
     CORS_ALLOW_ALL: bool = os.getenv("CORS_ALLOW_ALL", "true").lower() == "true"
