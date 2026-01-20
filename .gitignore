@@ -1,3 +1,8 @@
 # created by virtualenv automatically
 
 **/*.env
+backend/.env
+
+*/data/*
+*/data/**/*.txt
+*/data/**/*.pdf
