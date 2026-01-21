@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 from backend.dto.chatRequest import ChatRequest
 
 # 서비스 인터페이스 사용
-from backend.service.service.chatServiceContainer import service
+from backend.service.chat.chatServiceContainer import service
 
 router = APIRouter()
 
