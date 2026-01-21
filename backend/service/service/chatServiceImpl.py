@@ -1,9 +1,6 @@
 import asyncio
 import logging
-
-from backend.service.service.chatService import ChatService
 from backend.service.finalAnswerInvoker import FinalAnswerInvoker
-
 from backend.service.tools.searchWebTool import SearchWebTool
 from backend.service.tools.calculatePrimeSumTool import CalculatePrimeSumTool
 from backend.service.middleware.logToolExecutionMiddleware import LogToolExecutionMiddleware
@@ -11,23 +8,15 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from backend.core.config import settings
 from backend.service.agentFactory import AgentFactory
 
+# 로깅 설정
 logger = logging.getLogger(__name__)
 
-class ChatServiceImpl(ChatService):
+class ChatServiceImpl:
     def __init__(self):
-        # 로깅 설정(원하면 main.py로 옮겨도 됨)
-        logging.basicConfig(level=logging.INFO)
-
         # 시스템 프롬프트 생성
         system_prompt = (
             "You are a helpful assistant. "
             "After using tools, ALWAYS write a final answer to the user in natural language."
-        )
-
-        # LLM 생성
-        llm = ChatGoogleGenerativeAI(
-            model=settings.GEMINI_MODEL,
-            google_api_key=settings.GOOGLE_API_KEY,
         )
 
         # tools / middleware 구성
@@ -38,6 +27,12 @@ class ChatServiceImpl(ChatService):
         middleware = [
             LogToolExecutionMiddleware().build(),
         ]
+
+        # LLM 생성
+        llm = ChatGoogleGenerativeAI(
+            model=settings.GEMINI_MODEL,
+            google_api_key=settings.GOOGLE_API_KEY,
+        )
 
         # 최종 AI Agent 조립
         self._factory = AgentFactory(llm=llm, system_prompt=system_prompt)
