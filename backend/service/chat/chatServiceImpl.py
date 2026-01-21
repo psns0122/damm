@@ -26,7 +26,7 @@ class ChatServiceImpl:
 
         # tools / middleware 구성
         tools = [
-            SearchWebTool().build(),
+            # SearchWebTool().build(),
             CalculatePrimeSumTool().build(),
         ]
         middleware = [
